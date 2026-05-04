@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo Album Organizer</title>
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <link rel="stylesheet" href="/src/styles/albums.css">
+  <link rel="stylesheet" href="/src/styles/photos.css">
+  <link rel="stylesheet" href="/src/styles/modal.css">
+</head>
+<body>
+  <div id="app">
+    <header role="banner">
+      <h1>Photo Album Organizer</h1>
+      <button id="create-album-btn" class="btn-primary" aria-label="Create new album">Create Album</button>
+    </header>
+    
+    <main role="main">
+      <div id="album-list" class="album-list" role="region" aria-label="Album list"></div>
+    </main>
+    
+    <!-- Album Creation Modal -->
+    <div id="album-modal" class="modal hidden" role="dialog" aria-labelledby="album-modal-title" aria-modal="true">
+      <div class="modal-content">
+        <h2 id="album-modal-title">Create New Album</h2>
+        <input
+          type="text"
+          id="album-name-input"
+          placeholder="Album name"
+          maxlength="100"
+          aria-label="Album name"
+          aria-required="true"
+        >
+        <div class="modal-actions">
+          <button id="save-album-btn" class="btn-primary" aria-label="Create album">Create</button>
+          <button id="cancel-album-btn" class="btn-secondary" aria-label="Cancel album creation">Cancel</button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Photo Modal -->
+    <div id="photo-modal" class="modal hidden" role="dialog" aria-labelledby="photo-modal-title" aria-modal="true">
+      <div class="modal-content photo-viewer">
+        <button id="close-photo-btn" class="close-btn" aria-label="Close photo viewer">&times;</button>
+        <img id="photo-display" src="" alt="Full size photo" role="img">
+      </div>
+    </div>
+  </div>
+  
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

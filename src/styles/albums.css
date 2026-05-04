@@ -1,0 +1,240 @@
+/* Date group headers */
+.album-group {
+  margin-bottom: 2rem;
+}
+
+.album-group-header {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.album-group-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Album list styles */
+
+.album-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--spacing-lg);
+  padding: var(--spacing-md) 0;
+}
+
+.album-card {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-md);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+}
+
+.album-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+  border-color: var(--color-primary);
+}
+
+.album-card:active {
+  transform: translateY(0);
+}
+
+.album-thumbnail {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: var(--bg-tertiary);
+  border-radius: var(--border-radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--spacing-md);
+  overflow: hidden;
+}
+
+.album-preview {
+  font-size: 3rem;
+  opacity: 0.5;
+}
+
+.album-empty {
+  color: var(--text-tertiary);
+  font-size: var(--font-size-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.album-info {
+  flex: 1;
+}
+
+.album-name {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-xs);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.album-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  gap: var(--spacing-sm);
+}
+
+.album-photo-count {
+  font-weight: 500;
+}
+
+.album-date {
+  color: var(--text-tertiary);
+}
+
+.album-delete-btn {
+  position: absolute;
+  top: var(--spacing-sm);
+  right: var(--spacing-sm);
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  padding: var(--spacing-xs);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: all var(--transition-base);
+  color: var(--text-secondary);
+}
+
+.album-card:hover .album-delete-btn {
+  opacity: 1;
+}
+
+.album-delete-btn:hover {
+  background-color: var(--color-danger);
+  border-color: var(--color-danger);
+  color: white;
+}
+
+/* Drag handle */
+.album-drag-handle {
+  position: absolute;
+  top: var(--spacing-sm);
+  left: var(--spacing-sm);
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  padding: var(--spacing-xs);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: all var(--transition-base);
+  color: var(--text-secondary);
+  cursor: grab;
+  z-index: 10;
+}
+
+.album-card:hover .album-drag-handle {
+  opacity: 1;
+}
+
+.album-drag-handle:active {
+  cursor: grabbing;
+}
+
+.album-drag-handle:hover {
+  background-color: var(--bg-secondary);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* Dragging states */
+.album-card[draggable="true"] {
+  cursor: move;
+  transition: all 0.2s ease;
+}
+
+.album-card.dragging {
+  opacity: 0.4;
+  transform: scale(0.95) rotate(2deg);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-primary);
+  z-index: 1000;
+}
+
+.album-card.drag-over {
+  border-color: var(--color-primary);
+  background-color: var(--bg-secondary);
+  transform: translateY(-4px);
+  box-shadow: 0 0 0 2px var(--color-primary);
+}
+
+/* Smooth reordering animation */
+.album-card {
+  transition: transform 0.3s ease, opacity 0.2s ease;
+}
+
+.album-group-content {
+  position: relative;
+}
+
+/* Date group headers */
+.date-group {
+  margin-bottom: var(--spacing-xl);
+}
+
+.date-group-header {
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-sm);
+  border-bottom: 2px solid var(--border-color);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .album-list {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--spacing-md);
+  }
+
+  .album-card {
+    padding: var(--spacing-sm);
+  }
+
+  .album-name {
+    font-size: var(--font-size-base);
+  }
+
+  .album-delete-btn,
+  .album-drag-handle {
+    opacity: 1; /* Always visible on mobile */
+  }
+}
+
+@media (max-width: 480px) {
+  .album-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Made with Bob */

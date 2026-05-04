@@ -1,50 +1,57 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: [CONSTITUTION_VERSION] → 1.0.0 (Initial constitution)
+- Initial creation with 5 core principles
+- Sections added: Core Principles, Development Standards, Governance
+- Templates requiring updates: ✅ All templates aligned with initial constitution
+- Follow-up TODOs: None
+-->
+
+# TestSDD Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Documentation-First Development
+Every feature begins with clear documentation before implementation. Specifications must define requirements, constraints, and success criteria. Documentation lives alongside code and evolves with it.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Iterative Refinement
+Development follows a structured workflow: specify → plan → implement → review. Each phase builds on the previous, with explicit gates for validation. Changes are incremental and traceable.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Agent-Assisted Workflow
+AI agents are first-class participants in the development process. Agent context files (AGENTS.md) must be maintained with non-obvious project knowledge. Agents follow SpecKit conventions for branch naming, path resolution, and template composition.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Git-Based Feature Tracking
+Features are tracked through git branches with structured naming: `NNN-feature-name` (sequential) or `YYYYMMDD-HHMMSS-feature-name` (timestamp). Feature directories in `specs/` mirror branch structure. Branch validation is enforced unless explicitly overridden.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Template Composition Over Override
+Templates support layered composition (overrides → presets → extensions → core) with strategies: replace, prepend, append, wrap. This enables customization without losing base functionality. PyYAML required for advanced composition.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Development Standards
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### Path Conventions
+- **Filesystem operations**: Use absolute paths
+- **Documentation references**: Use project-relative paths
+- **Script execution**: All scripts run from repository root
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### PowerShell Integration
+- Scripts in `.specify/scripts/powershell/` use `-Json` flag for machine-readable output
+- Single quotes in arguments: use `'I'\''m Groot'` or double-quote: `"I'm Groot"`
+- Scripts use `-LiteralPath` for paths with wildcard characters
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### Extension Hooks
+- Hooks in `.specify/extensions.yml` execute before/after workflow commands
+- Mandatory hooks (`optional: false`) auto-execute without prompts
+- Agents never evaluate hook `condition` expressions (delegated to HookExecutor)
+- Git extension provides auto-commit hooks at workflow stages
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes all other development practices. Amendments require:
+1. Version bump following semantic versioning (MAJOR.MINOR.PATCH)
+2. Documentation of rationale and impact
+3. Propagation to dependent templates and documentation
+4. Update of Sync Impact Report
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+All workflow commands must verify compliance with constitutional principles. Complexity must be justified against these principles. Agent context files (AGENTS.md) serve as runtime development guidance.
+
+**Version**: 1.0.0 | **Ratified**: 2026-05-04 | **Last Amended**: 2026-05-04
